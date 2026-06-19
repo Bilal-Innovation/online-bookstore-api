@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const booksRoutes = require('./routes/books');
+const logger = require('./middleware/logger');
 ``
 
 const connectDB = require('./config/db');
@@ -9,7 +10,7 @@ const app = express();
 
 connectDB();
 
-
+app.use(logger);
 app.use(express.json());
 app.use('/api/books', booksRoutes);
 
