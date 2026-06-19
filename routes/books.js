@@ -8,8 +8,9 @@ router.get('/', async (req, res) => {
         const books = await Book.find();
         res.status(200).json(books);
     } catch (err) {
-        res.status(500).json({ message: err.message });
-    }
+    next(err);
+}
+
 });
 
 
@@ -23,8 +24,9 @@ router.get('/:id', async (req, res) => {
 
         res.status(200).json(book);
     } catch (err) {
-        res.status(500).json({ message: err.message });
-    }
+    next(err);
+}
+
 });
 
 
@@ -40,9 +42,10 @@ router.post('/', async (req, res) => {
         const savedBook = await book.save();
 
         res.status(201).json(savedBook);
-    } catch (err) {
-        res.status(500).json({ message: err.message });
-    }
+    }catch (err) {
+    next(err);
+}
+
 });
 
 
@@ -60,8 +63,9 @@ router.put('/:id', async (req, res) => {
 
         res.status(200).json(book);
     } catch (err) {
-        res.status(500).json({ message: err.message });
-    }
+    next(err);
+}
+
 });
 
 
@@ -75,8 +79,9 @@ router.delete('/:id', async (req, res) => {
 
         res.status(200).json({ message: "Book deleted successfully" });
     } catch (err) {
-        res.status(500).json({ message: err.message });
-    }
+    next(err);
+}
+
 });
 
 module.exports = router;

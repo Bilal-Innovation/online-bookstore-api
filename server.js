@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const booksRoutes = require('./routes/books');
 const logger = require('./middleware/logger');
+const errorHandler = require('./middleware/errorHandler');
 ``
 
 const connectDB = require('./config/db');
@@ -13,6 +14,8 @@ connectDB();
 app.use(logger);
 app.use(express.json());
 app.use('/api/books', booksRoutes);
+app.use(errorHandler);
+
 
 const PORT = process.env.PORT || 5000;
 
