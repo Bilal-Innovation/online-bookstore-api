@@ -3,18 +3,27 @@ const router = express.Router();
 const Book = require('../models/Book');
 
 
-router.get('/', async (req, res) => {
+router.get('/', async (req, res, next) => {
     try {
-        const books = await Book.find();
+        const { author, genre, page = 1, limit = 5 } = req.query;
+
+        let filter = {};
+
+        if (author) filter.author = author;
+        if (genre) filter.genre = genre;
+
+        const books = await Book.find(filter)
+            .skip((page - 1) * limit)
+            .limit(parseInt(limit));
+
         res.status(200).json(books);
     } catch (err) {
-    next(err);
-}
-
+        next(err);
+    }
 });
 
 
-router.get('/:id', async (req, res) => {
+router.get('/:id', async (req, res, next) => {
     try {
         const book = await Book.findById(req.params.id);
 
@@ -24,13 +33,12 @@ router.get('/:id', async (req, res) => {
 
         res.status(200).json(book);
     } catch (err) {
-    next(err);
-}
-
+        next(err);
+    }
 });
 
 
-router.post('/', async (req, res) => {
+router.post('/', async (req, res, next) => {
     const { title, author, price } = req.body;
 
     if (!title || !author || !price) {
@@ -42,19 +50,18 @@ router.post('/', async (req, res) => {
         const savedBook = await book.save();
 
         res.status(201).json(savedBook);
-    }catch (err) {
-    next(err);
-}
-
+    } catch (err) {
+        next(err);
+    }
 });
 
 
-router.put('/:id', async (req, res) => {
+router.put('/:id', async (req, res, next) => {
     try {
         const book = await Book.findByIdAndUpdate(
             req.params.id,
             req.body,
-            { new: true }
+            { new: true, runValidators: true }
         );
 
         if (!book) {
@@ -63,13 +70,12 @@ router.put('/:id', async (req, res) => {
 
         res.status(200).json(book);
     } catch (err) {
-    next(err);
-}
-
+        next(err);
+    }
 });
 
 
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', async (req, res, next) => {
     try {
         const book = await Book.findByIdAndDelete(req.params.id);
 
@@ -79,10 +85,8 @@ router.delete('/:id', async (req, res) => {
 
         res.status(200).json({ message: "Book deleted successfully" });
     } catch (err) {
-    next(err);
-}
-
+        next(err);
+    }
 });
 
 module.exports = router;
-``
