@@ -1,5 +1,7 @@
 require('dotenv').config();
 const express = require('express');
+const booksRoutes = require('./routes/books');
+``
 
 const connectDB = require('./config/db');
 
@@ -9,6 +11,7 @@ connectDB();
 
 
 app.use(express.json());
+app.use('/api/books', booksRoutes);
 
 const PORT = process.env.PORT || 5000;
 
