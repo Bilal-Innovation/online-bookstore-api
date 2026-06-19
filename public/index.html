@@ -2,6 +2,7 @@
 <html>
 <head>
   <title>Bookstore API UI</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -16,70 +17,19 @@
   <h3>Book List</h3>
   <ul id="books"></ul>
 
-  <script>
-    const API = "http://localhost:5000/api/books";
+  <!-- ✅ Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h3>Update Book</h3>
+      <input id="uTitle" placeholder="New Title"><br>
+      <input id="uAuthor" placeholder="New Author"><br>
+      <input id="uPrice" placeholder="New Price"><br><br>
 
-    // ✅ Load books
-    async function loadBooks() {
-      const res = await fetch(API);
-      const data = await res.json();
+      <button onclick="saveUpdate()">Save</button>
+      <button onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
 
-      const list = document.getElementById("books");
-      list.innerHTML = "";
-
-      data.forEach(book => {
-        const li = document.createElement("li");
-        li.innerHTML = `
-          ${book.title} - ${book.author} - ${book.price}
-          <button onclick="deleteBook('${book._id}')">Delete</button>
-          <button onclick="updateBook('${book._id}')">Update</button>
-        `;
-        list.appendChild(li);
-      });
-    }
-
-    // ✅ Add book
-    async function addBook() {
-      const title = document.getElementById("title").value;
-      const author = document.getElementById("author").value;
-      const price = document.getElementById("price").value;
-
-      await fetch(API, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, author, price })
-      });
-
-      loadBooks();
-    }
-
-    // ✅ Delete book
-    async function deleteBook(id) {
-      await fetch(API + "/" + id, { method: "DELETE" });
-      loadBooks();
-    }
-
-    // ✅ Update book (NEW 🔥)
-    async function updateBook(id) {
-      const newTitle = prompt("Enter new title:");
-      const newAuthor = prompt("Enter new author:");
-      const newPrice = prompt("Enter new price:");
-
-      await fetch(API + "/" + id, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          title: newTitle,
-          author: newAuthor,
-          price: newPrice
-        })
-      });
-
-      loadBooks();
-    }
-
-    loadBooks();
-  </script>
-
+  <script src="script.js"></script>
 </body>
 </html>
