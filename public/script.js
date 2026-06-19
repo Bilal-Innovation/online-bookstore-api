@@ -1,7 +1,6 @@
 const API = "http://localhost:5000/api/books";
 let currentId = null;
 
-// ✅ Load books
 async function loadBooks() {
   const res = await fetch(API);
   const data = await res.json();
@@ -20,7 +19,6 @@ async function loadBooks() {
   });
 }
 
-// ✅ Add book
 async function addBook() {
   const title = document.getElementById("title").value;
   const author = document.getElementById("author").value;
@@ -35,13 +33,11 @@ async function addBook() {
   loadBooks();
 }
 
-// ✅ Delete
 async function deleteBook(id) {
   await fetch(API + "/" + id, { method: "DELETE" });
   loadBooks();
 }
 
-// ✅ Open modal
 function openModal(id, title, author, price) {
   currentId = id;
 
@@ -52,12 +48,10 @@ function openModal(id, title, author, price) {
   document.getElementById("modal").style.display = "block";
 }
 
-// ✅ Close modal
 function closeModal() {
   document.getElementById("modal").style.display = "none";
 }
 
-// ✅ Save update
 async function saveUpdate() {
   const title = document.getElementById("uTitle").value;
   const author = document.getElementById("uAuthor").value;
