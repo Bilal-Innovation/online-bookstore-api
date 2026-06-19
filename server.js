@@ -3,7 +3,7 @@ const express = require('express');
 const booksRoutes = require('./routes/books');
 const logger = require('./middleware/logger');
 const errorHandler = require('./middleware/errorHandler');
-``
+
 
 const connectDB = require('./config/db');
 
@@ -14,6 +14,7 @@ connectDB();
 app.use(logger);
 app.use(express.json());
 app.use('/api/books', booksRoutes);
+app.use(express.static('public'));
 app.use(errorHandler);
 
 

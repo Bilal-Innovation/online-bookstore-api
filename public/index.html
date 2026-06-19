@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bookstore API UI</title>
+</head>
+<body>
+
+  <h1>📚 Bookstore</h1>
+
+  <h3>Add Book</h3>
+  <input id="title" placeholder="Title"><br>
+  <input id="author" placeholder="Author"><br>
+  <input id="price" placeholder="Price"><br>
+  <button onclick="addBook()">Add</button>
+
+  <h3>Book List</h3>
+  <ul id="books"></ul>
+
+  <script>
+    const API = "http://localhost:5000/api/books";
+
+    // ✅ Load books
+    async function loadBooks() {
+      const res = await fetch(API);
+      const data = await res.json();
+
+      const list = document.getElementById("books");
+      list.innerHTML = "";
+
+      data.forEach(book => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          ${book.title} - ${book.author} - ${book.price}
+          <button onclick="deleteBook('${book._id}')">Delete</button>
+          <button onclick="updateBook('${book._id}')">Update</button>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    // ✅ Add book
+    async function addBook() {
+      const title = document.getElementById("title").value;
+      const author = document.getElementById("author").value;
+      const price = document.getElementById("price").value;
+
+      await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, author, price })
+      });
+
+      loadBooks();
+    }
+
+    // ✅ Delete book
+    async function deleteBook(id) {
+      await fetch(API + "/" + id, { method: "DELETE" });
+      loadBooks();
+    }
+
+    // ✅ Update book (NEW 🔥)
+    async function updateBook(id) {
+      const newTitle = prompt("Enter new title:");
+      const newAuthor = prompt("Enter new author:");
+      const newPrice = prompt("Enter new price:");
+
+      await fetch(API + "/" + id, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: newTitle,
+          author: newAuthor,
+          price: newPrice
+        })
+      });
+
+      loadBooks();
+    }
+
+    loadBooks();
+  </script>
+
+</body>
+</html>
